@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'config/api_config.dart';
 import 'config/app_theme.dart';
@@ -9,9 +10,10 @@ import 'providers/theme_provider.dart';
 import 'services/telemetry_service.dart';
 import 'screens/login_screen.dart';
 
-void main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  await ApiConfig.loadConfig();
+  // La búsqueda del servidor corre en segundo plano: la app se muestra al instante.
+  ApiConfig.ready;
   runApp(const RinoDeliveryApp());
 }
 
@@ -36,6 +38,14 @@ class RinoDeliveryApp extends StatelessWidget {
             theme: AppTheme.lightTheme,
             darkTheme: AppTheme.darkTheme,
             themeMode: themeProvider.themeMode,
+            // Íconos de la barra de estado (hora, batería) legibles en ambos modos
+            builder: (context, child) {
+              final isDark = Theme.of(context).brightness == Brightness.dark;
+              return AnnotatedRegion<SystemUiOverlayStyle>(
+                value: isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+                child: child!,
+              );
+            },
             home: const LoginScreen(),
           );
         },

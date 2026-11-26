@@ -18,10 +18,16 @@ class _LoginScreenState extends State<LoginScreen> {
   final _passwordController = TextEditingController();
   String _selectedRole = 'customer'; // customer or driver
 
+  /// null = buscando, true = servidor encontrado, false = no encontrado
+  bool? _serverFound;
+
   @override
   void initState() {
     super.initState();
     _applyDefaultCredentials('customer');
+    ApiConfig.ready.then((ip) {
+      if (mounted) setState(() => _serverFound = ip != null);
+    });
   }
 
   @override
@@ -57,6 +63,9 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void _handleLogin() async {
     final auth = Provider.of<AuthProvider>(context, listen: false);
+    // Si la búsqueda inicial del servidor aún no termina, se espera antes de enviar.
+    await ApiConfig.ready;
+    if (!mounted) return;
     final success = await auth.login(
       _emailController.text.trim(),
       _passwordController.text.trim(),
@@ -197,6 +206,33 @@ class _LoginScreenState extends State<LoginScreen> {
               spacing: 6,
               children: [
                 ActionChip(
+                  avatar: const Icon(Icons.wifi_find_outlined, size: 14),
+                  label: const Text('Buscar en Wi-Fi', style: TextStyle(fontSize: 11)),
+                  backgroundColor: isDark ? const Color(0xFF27272A) : const Color(0xFFF1F5F9),
+                  side: BorderSide.none,
+                  onPressed: () async {
+                    final messenger = ScaffoldMessenger.of(context);
+                    messenger.showSnackBar(
+                      const SnackBar(content: Text('Buscando el servidor en la red...')),
+                    );
+                    final foundIp = await ApiConfig.autoDetectServer();
+                    messenger.hideCurrentSnackBar();
+                    if (mounted) setState(() => _serverFound = foundIp != null);
+                    if (foundIp != null) {
+                      ipController.text = foundIp;
+                      portController.text = ApiConfig.serverPort;
+                      messenger.showSnackBar(SnackBar(content: Text('Servidor encontrado en $foundIp')));
+                    } else {
+                      messenger.showSnackBar(
+                        const SnackBar(
+                          persist: false,
+                          content: Text('No se encontró el servidor. Revisa que la laptop esté en el mismo Wi-Fi y el backend encendido.'),
+                        ),
+                      );
+                    }
+                  },
+                ),
+                ActionChip(
                   label: const Text('USB adb reverse (127.0.0.1)', style: TextStyle(fontSize: 11)),
                   backgroundColor: isDark ? const Color(0xFF27272A) : const Color(0xFFF1F5F9),
                   side: BorderSide.none,
@@ -229,7 +265,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 ipController.text.trim(),
                 port: portController.text.trim(),
               );
-              if (mounted) setState(() {});
+              final reachable = await ApiConfig.isServerReachable(ApiConfig.serverIp, ApiConfig.serverPort);
+              if (mounted) setState(() => _serverFound = reachable);
               if (ctx.mounted) Navigator.pop(ctx);
             },
             style: ElevatedButton.styleFrom(
@@ -536,10 +573,22 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.circle, size: 7, color: Color(0xFF22C55E)),
+                        Icon(
+                          Icons.circle,
+                          size: 7,
+                          color: _serverFound == null
+                              ? const Color(0xFFF59E0B)
+                              : _serverFound!
+                                  ? const Color(0xFF22C55E)
+                                  : const Color(0xFFEF4444),
+                        ),
                         const SizedBox(width: 7),
                         Text(
-                          'Sistema Preparado',
+                          _serverFound == null
+                              ? 'Buscando servidor...'
+                              : _serverFound!
+                                  ? 'Conectado · ${ApiConfig.serverIp}'
+                                  : 'Servidor no encontrado · toca para configurar',
                           style: TextStyle(
                             color: isDark ? const Color(0xFFA1A1AA) : const Color(0xFF64748B),
                             fontSize: 11,

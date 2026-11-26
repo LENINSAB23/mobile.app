@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart';
+
 class OrderItemModel {
   final int id;
   final int productId;
@@ -89,5 +91,27 @@ class OrderModel {
       items: itemList,
       createdAt: json['created_at'] ?? '',
     );
+  }
+
+  /// Método de pago en español para mostrar al usuario.
+  String get paymentMethodLabel {
+    switch (paymentMethod.toLowerCase()) {
+      case 'yape':
+        return 'Yape';
+      case 'card':
+        return 'Tarjeta';
+      case 'cash':
+        return 'Efectivo';
+      default:
+        return paymentMethod;
+    }
+  }
+
+  /// Fecha legible en hora local (ej. 10/10/2026 10:44) en lugar del formato ISO del servidor.
+  String get createdAtLabel {
+    if (createdAt.isEmpty) return 'Hoy';
+    final parsed = DateTime.tryParse(createdAt);
+    if (parsed == null) return createdAt;
+    return DateFormat('dd/MM/yyyy HH:mm').format(parsed.toLocal());
   }
 }

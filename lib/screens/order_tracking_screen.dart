@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import '../config/app_theme.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import '../services/api_service.dart';
@@ -194,9 +195,9 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> with SingleTi
     );
 
     return Scaffold(
-      backgroundColor: const Color(0xFF09090B),
+      backgroundColor: context.palette.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF18181B),
+        backgroundColor: context.palette.surface,
         elevation: 0,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -221,7 +222,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> with SingleTi
           IconButton(
             icon: Icon(
               _isAutoSimulating ? Icons.pause_circle_outline : Icons.play_circle_outline,
-              color: _isAutoSimulating ? Colors.greenAccent : Colors.grey,
+              color: _isAutoSimulating ? context.palette.success : context.palette.textMuted,
             ),
             tooltip: _isAutoSimulating ? 'Pausar avance' : 'Reanudar avance vial',
             onPressed: () {
@@ -315,7 +316,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> with SingleTi
                             angle: (_vehicleHeading - 90) * math.pi / 180.0,
                             child: Container(
                               decoration: BoxDecoration(
-                                color: const Color(0xFF18181B),
+                                color: context.palette.surface,
                                 shape: BoxShape.circle,
                                 border: Border.all(color: Colors.blueAccent, width: 3),
                                 boxShadow: [
@@ -345,7 +346,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> with SingleTi
                   right: 16,
                   child: FloatingActionButton.small(
                     heroTag: 'recenter_driver',
-                    backgroundColor: const Color(0xFF18181B),
+                    backgroundColor: context.palette.surface,
                     onPressed: () {
                       _mapController.move(_driverLatLng, 17.0);
                     },
@@ -361,7 +362,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> with SingleTi
                   child: Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF18181B).withValues(alpha: 0.96),
+                      color: context.palette.surface.withValues(alpha: 0.96),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(color: Colors.blueAccent.withValues(alpha: 0.3)),
                       boxShadow: const [
@@ -385,17 +386,17 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> with SingleTi
                                         width: 8,
                                         height: 8,
                                         decoration: BoxDecoration(
-                                          color: _orderStatus == 'delivered' ? Colors.greenAccent : Colors.blueAccent,
+                                          color: _orderStatus == 'delivered' ? context.palette.success : Colors.blueAccent,
                                           shape: BoxShape.circle,
                                         ),
                                       ),
                                       const SizedBox(width: 6),
                                       Text(
                                         _getStatusLabel(_orderStatus),
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontSize: 15,
                                           fontWeight: FontWeight.bold,
-                                          color: Colors.white,
+                                          color: context.palette.text,
                                         ),
                                       ),
                                     ],
@@ -409,7 +410,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> with SingleTi
                                     _deliveryAddress,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(color: Colors.grey, fontSize: 11),
+                                    style: TextStyle(color: context.palette.textMuted, fontSize: 11),
                                   ),
                                 ],
                               ),
@@ -423,11 +424,11 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> with SingleTi
                               ),
                               child: Column(
                                 children: [
-                                  const Text('Tiempo Llegada', style: TextStyle(color: Colors.grey, fontSize: 9)),
+                                  Text('Tiempo Llegada', style: TextStyle(color: context.palette.textMuted, fontSize: 9)),
                                   Text(
                                     '$_estimatedMinutes min',
-                                    style: const TextStyle(
-                                      color: Colors.greenAccent,
+                                    style: TextStyle(
+                                      color: context.palette.success,
                                       fontWeight: FontWeight.bold,
                                       fontSize: 16,
                                     ),
@@ -438,7 +439,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> with SingleTi
                           ],
                         ),
                         const SizedBox(height: 12),
-                        const Divider(color: Colors.white12, height: 1),
+                        Divider(color: context.palette.border, height: 1),
                         const SizedBox(height: 10),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -449,18 +450,18 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> with SingleTi
                                 const SizedBox(width: 4),
                                 Text(
                                   '${_driverSpeed.toStringAsFixed(0)} km/h',
-                                  style: const TextStyle(color: Colors.white, fontSize: 12),
+                                  style: TextStyle(color: context.palette.text, fontSize: 12),
                                 ),
                               ],
                             ),
                             Row(
                               children: [
-                                const Icon(Icons.gps_fixed, color: Colors.greenAccent, size: 16),
+                                Icon(Icons.gps_fixed, color: context.palette.success, size: 16),
                                 const SizedBox(width: 4),
                                 Text(
                                   _isAutoSimulating ? 'Rastreo en Vivo Activo' : 'En Espera',
                                   style: TextStyle(
-                                    color: _isAutoSimulating ? Colors.greenAccent : Colors.grey,
+                                    color: _isAutoSimulating ? context.palette.success : context.palette.textMuted,
                                     fontSize: 11,
                                     fontWeight: FontWeight.bold,
                                   ),

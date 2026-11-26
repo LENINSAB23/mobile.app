@@ -1,10 +1,106 @@
 import 'package:flutter/material.dart';
 
+/// Colores neutros que cambian con el modo claro/oscuro.
+/// Las pantallas los leen con `context.palette` en lugar de escribir colores fijos.
+@immutable
+class AppPalette extends ThemeExtension<AppPalette> {
+  final Color background;
+  final Color surface;
+  final Color surfaceAlt;
+  final Color border;
+  final Color text;
+  final Color textSecondary;
+  final Color textMuted;
+  final Color success;
+
+  const AppPalette({
+    required this.background,
+    required this.surface,
+    required this.surfaceAlt,
+    required this.border,
+    required this.text,
+    required this.textSecondary,
+    required this.textMuted,
+    required this.success,
+  });
+
+  static const dark = AppPalette(
+    background: Color(0xFF09090B),
+    surface: Color(0xFF18181B),
+    surfaceAlt: Color(0xFF27272A),
+    border: Color(0xFF27272A),
+    text: Color(0xFFFAFAFA),
+    textSecondary: Color(0xFFD4D4D8),
+    textMuted: Color(0xFFA1A1AA),
+    success: Color(0xFF34D399),
+  );
+
+  static const light = AppPalette(
+    background: Color(0xFFF8FAFC),
+    surface: Colors.white,
+    surfaceAlt: Color(0xFFF1F5F9),
+    border: Color(0xFFE2E8F0),
+    text: Color(0xFF09090B),
+    textSecondary: Color(0xFF334155),
+    textMuted: Color(0xFF64748B),
+    success: Color(0xFF059669),
+  );
+
+  @override
+  AppPalette copyWith({
+    Color? background,
+    Color? surface,
+    Color? surfaceAlt,
+    Color? border,
+    Color? text,
+    Color? textSecondary,
+    Color? textMuted,
+    Color? success,
+  }) {
+    return AppPalette(
+      background: background ?? this.background,
+      surface: surface ?? this.surface,
+      surfaceAlt: surfaceAlt ?? this.surfaceAlt,
+      border: border ?? this.border,
+      text: text ?? this.text,
+      textSecondary: textSecondary ?? this.textSecondary,
+      textMuted: textMuted ?? this.textMuted,
+      success: success ?? this.success,
+    );
+  }
+
+  @override
+  AppPalette lerp(ThemeExtension<AppPalette>? other, double t) {
+    if (other is! AppPalette) return this;
+    return AppPalette(
+      background: Color.lerp(background, other.background, t)!,
+      surface: Color.lerp(surface, other.surface, t)!,
+      surfaceAlt: Color.lerp(surfaceAlt, other.surfaceAlt, t)!,
+      border: Color.lerp(border, other.border, t)!,
+      text: Color.lerp(text, other.text, t)!,
+      textSecondary: Color.lerp(textSecondary, other.textSecondary, t)!,
+      textMuted: Color.lerp(textMuted, other.textMuted, t)!,
+      success: Color.lerp(success, other.success, t)!,
+    );
+  }
+}
+
+extension AppPaletteContext on BuildContext {
+  AppPalette get palette => Theme.of(this).extension<AppPalette>() ?? AppPalette.dark;
+}
+
 class AppTheme {
   // Tema Oscuro Minimalista (Default)
   static ThemeData get darkTheme {
     return ThemeData(
       brightness: Brightness.dark,
+      extensions: const [AppPalette.dark],
+      snackBarTheme: const SnackBarThemeData(
+        backgroundColor: Color(0xFF27272A),
+        contentTextStyle: TextStyle(color: Color(0xFFFAFAFA)),
+        actionTextColor: Color(0xFF60A5FA),
+        behavior: SnackBarBehavior.floating,
+      ),
       scaffoldBackgroundColor: const Color(0xFF09090B),
       cardColor: const Color(0xFF18181B),
       canvasColor: const Color(0xFF18181B),
@@ -90,6 +186,13 @@ class AppTheme {
   static ThemeData get lightTheme {
     return ThemeData(
       brightness: Brightness.light,
+      extensions: const [AppPalette.light],
+      snackBarTheme: const SnackBarThemeData(
+        backgroundColor: Color(0xFF18181B),
+        contentTextStyle: TextStyle(color: Color(0xFFFAFAFA)),
+        actionTextColor: Color(0xFF60A5FA),
+        behavior: SnackBarBehavior.floating,
+      ),
       scaffoldBackgroundColor: const Color(0xFFF8FAFC),
       cardColor: Colors.white,
       canvasColor: Colors.white,

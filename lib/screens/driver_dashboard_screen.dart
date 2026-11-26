@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../config/app_theme.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
@@ -243,23 +244,23 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF18181B),
+        backgroundColor: context.palette.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Row(
+        title: Row(
           children: [
-            Icon(Icons.check_circle_outline, color: Colors.greenAccent),
+            Icon(Icons.check_circle_outline, color: context.palette.success),
             SizedBox(width: 8),
-            Text('Confirmar Entrega', style: TextStyle(color: Colors.white, fontSize: 16)),
+            Text('Confirmar Entrega', style: TextStyle(color: context.palette.text, fontSize: 16)),
           ],
         ),
         content: Text(
           '¿Confirmas la entrega de los repuestos de la orden #${order.orderNumber} al cliente ${order.customerName}?',
-          style: const TextStyle(color: Colors.white70, fontSize: 13),
+          style: TextStyle(color: context.palette.textSecondary, fontSize: 13),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancelar', style: TextStyle(color: Colors.grey)),
+            child: Text('Cancelar', style: TextStyle(color: context.palette.textMuted)),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -294,8 +295,8 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
 
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
+                  persist: false,
                   content: Text('¡Orden #${order.orderNumber} marcada como entregada con éxito! (+S/ 5.00 ganados)'),
-                  backgroundColor: const Color(0xFF18181B),
                 ),
               );
             },
@@ -315,17 +316,17 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF18181B),
+        backgroundColor: context.palette.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Text('¿Cerrar Sesión?', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-        content: const Text(
+        title: Text('¿Cerrar Sesión?', style: TextStyle(color: context.palette.text, fontWeight: FontWeight.bold)),
+        content: Text(
           'Se detendrá el servicio de rastreo GPS y saldrás de tu panel de repartidor.',
-          style: TextStyle(color: Colors.white70, fontSize: 13),
+          style: TextStyle(color: context.palette.textSecondary, fontSize: 13),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancelar', style: TextStyle(color: Colors.grey)),
+            child: Text('Cancelar', style: TextStyle(color: context.palette.textMuted)),
           ),
           ElevatedButton.icon(
             onPressed: () async {
@@ -359,10 +360,10 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
           margin: const EdgeInsets.fromLTRB(16, 12, 16, 8),
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: const Color(0xFF18181B),
+            color: context.palette.surface,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: telemetry.isTracking ? Colors.greenAccent : Colors.orangeAccent,
+              color: telemetry.isTracking ? context.palette.success : Colors.orangeAccent,
               width: 1.5,
             ),
           ),
@@ -374,16 +375,16 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
+                      Text(
                         'Rastreo GPS en Tiempo Real',
-                        style: TextStyle(color: Colors.grey, fontSize: 11),
+                        style: TextStyle(color: context.palette.textMuted, fontSize: 11),
                       ),
                       Text(
                         telemetry.isTracking ? 'MODO ACTIVO EN RUTA' : 'MODO INACTIVO',
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
-                          color: telemetry.isTracking ? Colors.greenAccent : Colors.orangeAccent,
+                          color: telemetry.isTracking ? context.palette.success : Colors.orangeAccent,
                         ),
                       ),
                     ],
@@ -394,19 +395,19 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
                     onChanged: (val) async {
                       if (val) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
+                          SnackBar(
+                            persist: false,
                             content: Row(
                               children: [
                                 SizedBox(
                                   width: 14,
                                   height: 14,
-                                  child: CircularProgressIndicator(strokeWidth: 2, color: Colors.greenAccent),
+                                  child: CircularProgressIndicator(strokeWidth: 2, color: context.palette.success),
                                 ),
                                 SizedBox(width: 10),
                                 Text('Activando GPS satelital en tiempo real...'),
                               ],
                             ),
-                            backgroundColor: Color(0xFF18181B),
                             duration: Duration(seconds: 2),
                           ),
                         );
@@ -421,7 +422,7 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
                   ),
                 ],
               ),
-              const Divider(color: Colors.white12, height: 16),
+              Divider(color: context.palette.border, height: 16),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
@@ -442,7 +443,7 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
             children: [
               Text(
                 'Órdenes en Despacho (${_activeOrders.length})',
-                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white),
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: context.palette.text),
               ),
               IconButton(
                 icon: const Icon(Icons.refresh, color: Colors.blueAccent, size: 20),
@@ -461,11 +462,11 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Icon(Icons.check_circle_outline, size: 54, color: Colors.greenAccent),
+                          Icon(Icons.check_circle_outline, size: 54, color: context.palette.success),
                           const SizedBox(height: 12),
-                          const Text('¡Excelente! No tienes pedidos pendientes', style: TextStyle(color: Colors.white70)),
+                          Text('¡Excelente! No tienes pedidos pendientes', style: TextStyle(color: context.palette.textSecondary)),
                           const SizedBox(height: 6),
-                          const Text('Las nuevas órdenes asignadas aparecerán aquí', style: TextStyle(color: Colors.grey, fontSize: 12)),
+                          Text('Las nuevas órdenes asignadas aparecerán aquí', style: TextStyle(color: context.palette.textMuted, fontSize: 12)),
                         ],
                       ),
                     )
@@ -479,7 +480,7 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
                           margin: const EdgeInsets.only(bottom: 12),
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF18181B),
+                            color: context.palette.surface,
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
                           ),
@@ -503,15 +504,15 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
                                       children: [
                                         Text(
                                           '#${order.orderNumber} - ${order.customerName}',
-                                          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14),
+                                          style: TextStyle(color: context.palette.text, fontWeight: FontWeight.bold, fontSize: 14),
                                         ),
                                         Row(
                                           children: [
-                                            const Icon(Icons.phone, size: 12, color: Colors.greenAccent),
+                                            Icon(Icons.phone, size: 12, color: context.palette.success),
                                             const SizedBox(width: 4),
                                             Text(
                                               order.customerPhone,
-                                              style: const TextStyle(color: Colors.greenAccent, fontSize: 11),
+                                              style: TextStyle(color: context.palette.success, fontSize: 11),
                                             ),
                                           ],
                                         ),
@@ -539,7 +540,7 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
                                   Expanded(
                                     child: Text(
                                       order.deliveryAddress,
-                                      style: const TextStyle(color: Colors.white70, fontSize: 12),
+                                      style: TextStyle(color: context.palette.textSecondary, fontSize: 12),
                                     ),
                                   ),
                                 ],
@@ -548,17 +549,17 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
                                 const SizedBox(height: 4),
                                 Text(
                                   'Nota: ${order.notes}',
-                                  style: const TextStyle(color: Colors.grey, fontSize: 11, fontStyle: FontStyle.italic),
+                                  style: TextStyle(color: context.palette.textMuted, fontSize: 11, fontStyle: FontStyle.italic),
                                 ),
                               ],
-                              const Divider(color: Colors.white12, height: 20),
+                              Divider(color: context.palette.border, height: 20),
 
                               // Items summary
                               ...order.items.map((item) => Padding(
                                     padding: const EdgeInsets.only(bottom: 2),
                                     child: Text(
                                       '• ${item.quantity}x ${item.productName}',
-                                      style: const TextStyle(color: Colors.grey, fontSize: 11),
+                                      style: TextStyle(color: context.palette.textMuted, fontSize: 11),
                                     ),
                                   )),
 
@@ -618,20 +619,20 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
               child: Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF18181B),
+                  color: context.palette.surface,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(color: Colors.blueAccent.withValues(alpha: 0.3)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Entregas Realizadas', style: TextStyle(color: Colors.grey, fontSize: 11)),
+                    Text('Entregas Realizadas', style: TextStyle(color: context.palette.textMuted, fontSize: 11)),
                     const SizedBox(height: 4),
                     Text(
                       '${_deliveredOrders.length}',
-                      style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),
+                      style: TextStyle(color: context.palette.text, fontSize: 24, fontWeight: FontWeight.bold),
                     ),
-                    const Text('Completadas con éxito', style: TextStyle(color: Colors.greenAccent, fontSize: 10)),
+                    Text('Completadas con éxito', style: TextStyle(color: context.palette.success, fontSize: 10)),
                   ],
                 ),
               ),
@@ -641,20 +642,20 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
               child: Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF18181B),
+                  color: context.palette.surface,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: const Color(0xFF34D399).withValues(alpha: 0.3)),
+                  border: Border.all(color: context.palette.success.withValues(alpha: 0.3)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Ganancias por Flete', style: TextStyle(color: Colors.grey, fontSize: 11)),
+                    Text('Ganancias por Flete', style: TextStyle(color: context.palette.textMuted, fontSize: 11)),
                     const SizedBox(height: 4),
                     Text(
                       'S/ ${totalEarnings.toStringAsFixed(2)}',
-                      style: const TextStyle(color: Color(0xFF34D399), fontSize: 24, fontWeight: FontWeight.bold),
+                      style: TextStyle(color: context.palette.success, fontSize: 24, fontWeight: FontWeight.bold),
                     ),
-                    const Text('S/ 5.00 por cada pedido', style: TextStyle(color: Colors.grey, fontSize: 10)),
+                    Text('S/ 5.00 por cada pedido', style: TextStyle(color: context.palette.textMuted, fontSize: 10)),
                   ],
                 ),
               ),
@@ -663,17 +664,17 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
         ),
 
         const SizedBox(height: 18),
-        const Text(
+        Text(
           'Historial de Entregas Realizadas',
-          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: context.palette.text),
         ),
         const SizedBox(height: 10),
 
         if (_deliveredOrders.isEmpty)
-          const Center(
+          Center(
             child: Padding(
               padding: EdgeInsets.all(32),
-              child: Text('Aún no has completado órdenes de entrega', style: TextStyle(color: Colors.grey)),
+              child: Text('Aún no has completado órdenes de entrega', style: TextStyle(color: context.palette.textMuted)),
             ),
           )
         else
@@ -681,7 +682,7 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
                 margin: const EdgeInsets.only(bottom: 12),
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF18181B),
+                  color: context.palette.surface,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
                 ),
@@ -693,11 +694,11 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
                       children: [
                         Row(
                           children: [
-                            const Icon(Icons.check_circle, color: Color(0xFF34D399), size: 18),
+                            Icon(Icons.check_circle, color: context.palette.success, size: 18),
                             const SizedBox(width: 6),
                             Text(
                               order.orderNumber,
-                              style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 13),
+                              style: TextStyle(fontWeight: FontWeight.bold, color: context.palette.text, fontSize: 13),
                             ),
                           ],
                         ),
@@ -707,9 +708,9 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
                             color: Colors.greenAccent.withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(10),
                           ),
-                          child: const Text(
+                          child: Text(
                             '+ S/ 5.00 Ganados',
-                            style: TextStyle(color: Colors.greenAccent, fontSize: 11, fontWeight: FontWeight.bold),
+                            style: TextStyle(color: context.palette.success, fontSize: 11, fontWeight: FontWeight.bold),
                           ),
                         ),
                       ],
@@ -717,15 +718,15 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
                     const SizedBox(height: 6),
                     Text(
                       'Cliente: ${order.customerName}',
-                      style: const TextStyle(color: Colors.white70, fontSize: 12),
+                      style: TextStyle(color: context.palette.textSecondary, fontSize: 12),
                     ),
                     Text(
                       'Destino: ${order.deliveryAddress}',
-                      style: const TextStyle(color: Colors.grey, fontSize: 11),
+                      style: TextStyle(color: context.palette.textMuted, fontSize: 11),
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Fecha: ${order.createdAt.isEmpty ? "Hoy" : order.createdAt}',
+                      'Fecha: ${order.createdAtLabel}',
                       style: const TextStyle(color: Colors.blueAccent, fontSize: 10),
                     ),
                   ],
@@ -804,22 +805,22 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
                   height: 54,
                   child: Container(
                     decoration: BoxDecoration(
-                      color: const Color(0xFF18181B),
+                      color: context.palette.surface,
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: telemetry.hasRealGpsFix ? Colors.greenAccent : Colors.orangeAccent,
+                        color: telemetry.hasRealGpsFix ? context.palette.success : Colors.orangeAccent,
                         width: 3,
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: (telemetry.hasRealGpsFix ? Colors.greenAccent : Colors.orangeAccent).withValues(alpha: 0.8),
+                          color: (telemetry.hasRealGpsFix ? context.palette.success : Colors.orangeAccent).withValues(alpha: 0.8),
                           blurRadius: 14,
                         ),
                       ],
                     ),
                     child: Icon(
                       Icons.two_wheeler,
-                      color: telemetry.hasRealGpsFix ? Colors.greenAccent : Colors.orangeAccent,
+                      color: telemetry.hasRealGpsFix ? context.palette.success : Colors.orangeAccent,
                       size: 28,
                     ),
                   ),
@@ -836,10 +837,10 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
             decoration: BoxDecoration(
-              color: const Color(0xFF18181B).withValues(alpha: 0.95),
+              color: context.palette.surface.withValues(alpha: 0.95),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                color: telemetry.hasRealGpsFix ? Colors.greenAccent : Colors.orangeAccent,
+                color: telemetry.hasRealGpsFix ? context.palette.success : Colors.orangeAccent,
                 width: 1.5,
               ),
               boxShadow: const [BoxShadow(color: Colors.black45, blurRadius: 8)],
@@ -850,13 +851,13 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
                 Icon(
                   telemetry.hasRealGpsFix ? Icons.gps_fixed : Icons.gps_not_fixed,
                   size: 14,
-                  color: telemetry.hasRealGpsFix ? Colors.greenAccent : Colors.orangeAccent,
+                  color: telemetry.hasRealGpsFix ? context.palette.success : Colors.orangeAccent,
                 ),
                 const SizedBox(width: 6),
                 Text(
                   telemetry.hasRealGpsFix ? 'GPS Real Satelital Activo' : 'Buscando Señal GPS...',
                   style: TextStyle(
-                    color: telemetry.hasRealGpsFix ? Colors.greenAccent : Colors.orangeAccent,
+                    color: telemetry.hasRealGpsFix ? context.palette.success : Colors.orangeAccent,
                     fontSize: 11,
                     fontWeight: FontWeight.bold,
                   ),
@@ -874,11 +875,12 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
             children: [
               FloatingActionButton.small(
                 heroTag: 'driver_recenter',
-                backgroundColor: const Color(0xFF18181B),
+                backgroundColor: context.palette.surface,
                 tooltip: 'Obtener mi ubicación GPS actual',
                 onPressed: () async {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
+                    SnackBar(
+                      persist: false,
                       content: Row(
                         children: [
                           SizedBox(
@@ -887,10 +889,9 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
                             child: CircularProgressIndicator(strokeWidth: 2, color: Colors.orangeAccent),
                           ),
                           SizedBox(width: 10),
-                          Text('Obteniendo ubicación GPS real...', style: TextStyle(color: Colors.white)),
+                          Text('Obteniendo ubicación GPS real...', style: TextStyle(color: context.palette.text)),
                         ],
                       ),
-                      backgroundColor: Color(0xFF18181B),
                       duration: Duration(seconds: 2),
                     ),
                   );
@@ -908,14 +909,14 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
                 },
                 child: Icon(
                   Icons.my_location,
-                  color: telemetry.hasRealGpsFix ? Colors.greenAccent : Colors.orangeAccent,
+                  color: telemetry.hasRealGpsFix ? context.palette.success : Colors.orangeAccent,
                 ),
               ),
               const SizedBox(height: 8),
               if (_selectedOrderForMap != null)
                 FloatingActionButton.small(
                   heroTag: 'open_fullscreen_nav',
-                  backgroundColor: const Color(0xFF18181B),
+                  backgroundColor: context.palette.surface,
                   tooltip: 'Navegación Pantalla Completa',
                   onPressed: () {
                     Navigator.push(
@@ -939,7 +940,7 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
           child: Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: const Color(0xFF18181B).withValues(alpha: 0.95),
+              color: context.palette.surface.withValues(alpha: 0.95),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: Colors.orangeAccent.withValues(alpha: 0.3)),
               boxShadow: const [BoxShadow(color: Colors.black45, blurRadius: 15)],
@@ -956,7 +957,7 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
                         _selectedOrderForMap != null
                             ? 'Destino: #${_selectedOrderForMap!.orderNumber}'
                             : (telemetry.hasRealGpsFix ? 'Ubicación GPS en Tiempo Real' : 'Ruta Libre'),
-                        style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 13),
+                        style: TextStyle(fontWeight: FontWeight.bold, color: context.palette.text, fontSize: 13),
                       ),
                       Text(
                         _selectedOrderForMap != null
@@ -964,7 +965,7 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
                             : 'Lat: ${telemetry.currentLat.toStringAsFixed(5)}, Lng: ${telemetry.currentLng.toStringAsFixed(5)}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: Colors.grey, fontSize: 11),
+                        style: TextStyle(color: context.palette.textMuted, fontSize: 11),
                       ),
                     ],
                   ),
@@ -1002,8 +1003,8 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
         Container(
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [Color(0xFF18181B), Color(0xFF09090B)],
+            gradient: LinearGradient(
+              colors: [context.palette.surface, context.palette.background],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -1024,12 +1025,12 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
                   children: [
                     Text(
                       user?.name ?? 'Carlos Repartidor Rino',
-                      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white),
+                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: context.palette.text),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       user?.email ?? 'repartidor1@gruporino.pe',
-                      style: const TextStyle(color: Colors.grey, fontSize: 12),
+                      style: TextStyle(color: context.palette.textMuted, fontSize: 12),
                     ),
                     const SizedBox(height: 8),
                     Container(
@@ -1038,9 +1039,9 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
                         color: Colors.greenAccent.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: const Text(
+                      child: Text(
                         'En Turno • Huánuco Centro',
-                        style: TextStyle(color: Colors.greenAccent, fontSize: 10, fontWeight: FontWeight.bold),
+                        style: TextStyle(color: context.palette.success, fontSize: 10, fontWeight: FontWeight.bold),
                       ),
                     ),
                   ],
@@ -1056,20 +1057,20 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: const Color(0xFF18181B),
+            color: context.palette.surface,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
           ),
-          child: const Column(
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Vehículo de Reparto Asignado', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 14)),
+              Text('Vehículo de Reparto Asignado', style: TextStyle(fontWeight: FontWeight.bold, color: context.palette.text, fontSize: 14)),
               SizedBox(height: 10),
               Row(
                 children: [
                   Icon(Icons.two_wheeler, color: Colors.orangeAccent, size: 20),
                   SizedBox(width: 8),
-                  Text('Moto: Honda CB190R Repsol 2022', style: TextStyle(color: Colors.white70, fontSize: 13)),
+                  Text('Moto: Honda CB190R Repsol 2022', style: TextStyle(color: context.palette.textSecondary, fontSize: 13)),
                 ],
               ),
               SizedBox(height: 6),
@@ -1077,15 +1078,15 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
                 children: [
                   Icon(Icons.pin, color: Colors.blueAccent, size: 20),
                   SizedBox(width: 8),
-                  Text('Placa de Rodaje: 4512-4W', style: TextStyle(color: Colors.white70, fontSize: 13)),
+                  Text('Placa de Rodaje: 4512-4W', style: TextStyle(color: context.palette.textSecondary, fontSize: 13)),
                 ],
               ),
               SizedBox(height: 6),
               Row(
                 children: [
-                  Icon(Icons.verified_user_outlined, color: Colors.greenAccent, size: 20),
+                  Icon(Icons.verified_user_outlined, color: context.palette.success, size: 20),
                   SizedBox(width: 8),
-                  Text('SOAT & Revisión Técnica: Vigente 2026', style: TextStyle(color: Colors.greenAccent, fontSize: 12)),
+                  Text('SOAT & Revisión Técnica: Vigente 2026', style: TextStyle(color: context.palette.success, fontSize: 12)),
                 ],
               ),
             ],
@@ -1128,8 +1129,8 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
               trailing: Switch(
                 value: isDark,
                 activeThumbColor: Colors.white,
-                activeTrackColor: const Color(0xFF3F3F46),
-                inactiveThumbColor: const Color(0xFF09090B),
+                activeTrackColor: context.palette.border,
+                inactiveThumbColor: context.palette.background,
                 inactiveTrackColor: const Color(0xFFE2E8F0),
                 onChanged: (_) => theme.toggleTheme(),
               ),
@@ -1145,7 +1146,7 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
             borderRadius: BorderRadius.circular(12),
             side: BorderSide(
               color: Theme.of(context).brightness == Brightness.dark
-                  ? const Color(0xFF27272A)
+                  ? context.palette.border
                   : const Color(0xFFE2E8F0),
             ),
           ),
@@ -1158,8 +1159,8 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
               fontSize: 13,
             ),
           ),
-          subtitle: const Text('Ajustes de red y sincronización', style: TextStyle(color: Colors.grey, fontSize: 11)),
-          trailing: const Icon(Icons.chevron_right, color: Colors.grey),
+          subtitle: Text('Ajustes de red y sincronización', style: TextStyle(color: context.palette.textMuted, fontSize: 11)),
+          trailing: Icon(Icons.chevron_right, color: context.palette.textMuted),
           onTap: () {
             _showServerIpDialog();
           },
@@ -1192,26 +1193,26 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF18181B),
-        title: const Text('Configuración de Conexión', style: TextStyle(color: Colors.white, fontSize: 16)),
+        backgroundColor: context.palette.surface,
+        title: Text('Configuración de Conexión', style: TextStyle(color: context.palette.text, fontSize: 16)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextField(
               controller: ipController,
-              style: const TextStyle(color: Colors.white),
-              decoration: const InputDecoration(labelText: 'Dirección del Servidor', labelStyle: TextStyle(color: Colors.grey)),
+              style: TextStyle(color: context.palette.text),
+              decoration: InputDecoration(labelText: 'Dirección del Servidor', labelStyle: TextStyle(color: context.palette.textMuted)),
             ),
             const SizedBox(height: 10),
             TextField(
               controller: portController,
-              style: const TextStyle(color: Colors.white),
-              decoration: const InputDecoration(labelText: 'Puerto', labelStyle: TextStyle(color: Colors.grey)),
+              style: TextStyle(color: context.palette.text),
+              decoration: InputDecoration(labelText: 'Puerto', labelStyle: TextStyle(color: context.palette.textMuted)),
             ),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancelar', style: TextStyle(color: Colors.grey))),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text('Cancelar', style: TextStyle(color: context.palette.textMuted))),
           ElevatedButton(
             onPressed: () async {
               await ApiConfig.setServerIp(ipController.text, port: portController.text);
@@ -1221,7 +1222,7 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
               _loadDriverOrders();
             },
             style: ElevatedButton.styleFrom(backgroundColor: Colors.blueAccent),
-            child: const Text('Guardar', style: TextStyle(color: Colors.white)),
+            child: Text('Guardar', style: TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -1231,7 +1232,7 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
   Widget _buildMetric(String label, String value) {
     return Column(
       children: [
-        Text(label, style: const TextStyle(color: Colors.grey, fontSize: 10)),
+        Text(label, style: TextStyle(color: context.palette.textMuted, fontSize: 10)),
         const SizedBox(height: 2),
         Text(value, style: const TextStyle(color: Colors.blueAccent, fontWeight: FontWeight.bold, fontSize: 12)),
       ],

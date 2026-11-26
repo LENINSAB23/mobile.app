@@ -5,12 +5,12 @@ import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../config/api_config.dart';
 
 class TelemetryService extends ChangeNotifier {
   bool _isTracking = false;
-  int _driverId = 2; // Repartidor ID por defecto
   int? _activeOrderId;
   Timer? _timer;
   StreamSubscription<Position>? _positionStream;
@@ -51,11 +51,6 @@ class TelemetryService extends ChangeNotifier {
   double get currentSpeed => _currentSpeed;
   int? get activeOrderId => _activeOrderId;
   List<String> get logs => List.unmodifiable(_logs);
-
-  void setDriverId(int id) {
-    _driverId = id;
-    notifyListeners();
-  }
 
   void setActiveOrderId(int? orderId) {
     _activeOrderId = orderId;
@@ -245,8 +240,11 @@ class TelemetryService extends ChangeNotifier {
 
   Future<void> _sendTelemetryPacket() async {
     try {
+      // El backend identifica al repartidor por su token, no por driver_id
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString('auth_token') ?? '';
+
       final payload = {
-        'driver_id': _driverId,
         'order_id': _activeOrderId,
         'latitude': _currentLat,
         'longitude': _currentLng,
@@ -262,6 +260,7 @@ class TelemetryService extends ChangeNotifier {
             headers: {
               'Content-Type': 'application/json',
               'Accept': 'application/json',
+              'Authorization': 'Bearer $token',
             },
             body: jsonEncode(payload),
           )

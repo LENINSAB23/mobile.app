@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 import '../config/api_config.dart';
 import '../models/category.dart';
 import '../models/order.dart';
@@ -13,6 +14,15 @@ class ApiService {
       headers['Authorization'] = 'Bearer $token';
     }
     return headers;
+  }
+
+  /// Headers con el token Bearer; si no se pasa uno, usa el guardado al iniciar sesión.
+  static Future<Map<String, String>> _authHeaders([String? token]) async {
+    if (token == null || token.isEmpty) {
+      final prefs = await SharedPreferences.getInstance();
+      token = prefs.getString('auth_token');
+    }
+    return _headers(token);
   }
 
   // Auth: Login
@@ -75,7 +85,7 @@ class ApiService {
   }) async {
     final response = await http.post(
       Uri.parse('${ApiConfig.baseUrl}/orders'),
-      headers: _headers(token),
+      headers: await _authHeaders(token),
       body: jsonEncode({
         'customer_name': customerName,
         'customer_phone': customerPhone,
@@ -107,7 +117,7 @@ class ApiService {
       url += '?${params.join('&')}';
     }
     
-    final response = await http.get(Uri.parse(url), headers: _headers(token));
+    final response = await http.get(Uri.parse(url), headers: await _authHeaders(token));
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body);
       final List list = data['data'] ?? [];
@@ -117,8 +127,11 @@ class ApiService {
   }
 
   // Order Tracking Telemetry Data
-  static Future<Map<String, dynamic>> getOrderTracking(int orderId) async {
-    final response = await http.get(Uri.parse('${ApiConfig.baseUrl}/telemetry/order/$orderId'));
+  static Future<Map<String, dynamic>> getOrderTracking(int orderId, {String? token}) async {
+    final response = await http.get(
+      Uri.parse('${ApiConfig.baseUrl}/telemetry/order/$orderId'),
+      headers: await _authHeaders(token),
+    );
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body);
       return data['data'] ?? {};

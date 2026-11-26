@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../config/app_theme.dart';
 import 'package:provider/provider.dart';
 import '../models/category.dart';
 import '../models/order.dart';
@@ -312,7 +313,7 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
 
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF18181B),
+      backgroundColor: context.palette.surface,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
@@ -333,7 +334,7 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                 width: 48,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.white24,
+                  color: context.palette.border,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -383,12 +384,12 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
             const SizedBox(height: 10),
             Text(
               prod.name,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white),
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: context.palette.text),
             ),
             const SizedBox(height: 8),
             Text(
               prod.description ?? 'Repuesto original y de alto rendimiento garantizado por Grupo Rino E.I.R.L.',
-              style: const TextStyle(color: Colors.white70, fontSize: 13, height: 1.4),
+              style: TextStyle(color: context.palette.textSecondary, fontSize: 13, height: 1.4),
             ),
             const SizedBox(height: 20),
             Row(
@@ -397,10 +398,10 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Precio Unitario:', style: TextStyle(color: Colors.grey, fontSize: 11)),
+                    Text('Precio Unitario:', style: TextStyle(color: context.palette.textMuted, fontSize: 11)),
                     Text(
                       'S/ ${prod.price.toStringAsFixed(2)}',
-                      style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Color(0xFF34D399)),
+                      style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: context.palette.success),
                     ),
                   ],
                 ),
@@ -410,14 +411,14 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                     Navigator.pop(ctx);
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
+                        persist: false,
                         content: Row(
                           children: [
-                            const Icon(Icons.check_circle, color: Colors.greenAccent),
+                            Icon(Icons.check_circle, color: context.palette.success),
                             const SizedBox(width: 8),
                             Expanded(child: Text('${prod.name} agregado al carrito')),
                           ],
                         ),
-                        backgroundColor: const Color(0xFF18181B),
                         duration: const Duration(seconds: 2),
                         action: SnackBarAction(
                           label: 'Ver Carrito',
@@ -514,9 +515,9 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
         context: context,
         barrierDismissible: false,
         builder: (_) => AlertDialog(
-          backgroundColor: const Color(0xFF18181B),
+          backgroundColor: context.palette.surface,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          title: const Text('¡Pedido Confirmado!', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+          title: Text('¡Pedido Confirmado!', style: TextStyle(color: context.palette.text, fontWeight: FontWeight.bold)),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -526,18 +527,18 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                   color: Colors.greenAccent.withValues(alpha: 0.15),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.check_circle_rounded, color: Colors.greenAccent, size: 54),
+                child: Icon(Icons.check_circle_rounded, color: context.palette.success, size: 54),
               ),
               const SizedBox(height: 14),
               Text(
                 'Orden #${newOrder.orderNumber}',
-                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+                style: TextStyle(color: context.palette.text, fontWeight: FontWeight.bold, fontSize: 16),
               ),
               const SizedBox(height: 6),
-              const Text(
+              Text(
                 'Tu pedido de repuestos fue procesado y asignado a despacho exprés en Huánuco.',
                 textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.grey, fontSize: 12),
+                style: TextStyle(color: context.palette.textMuted, fontSize: 12),
               ),
             ],
           ),
@@ -610,14 +611,14 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
           child: TextField(
             controller: _searchController,
             onChanged: _filterProducts,
-            style: const TextStyle(color: Colors.white, fontSize: 13),
+            style: TextStyle(color: context.palette.text, fontSize: 13),
             decoration: InputDecoration(
               hintText: 'Buscar bujías, aceites, frenos, baterías, dados...',
-              hintStyle: const TextStyle(color: Colors.grey, fontSize: 13),
+              hintStyle: TextStyle(color: context.palette.textMuted, fontSize: 13),
               prefixIcon: const Icon(Icons.search, color: Colors.blueAccent),
               suffixIcon: _searchController.text.isNotEmpty
                   ? IconButton(
-                      icon: const Icon(Icons.clear, color: Colors.grey, size: 18),
+                      icon: Icon(Icons.clear, color: context.palette.textMuted, size: 18),
                       onPressed: () {
                         _searchController.clear();
                         _filterProducts('');
@@ -625,7 +626,7 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                     )
                   : null,
               filled: true,
-              fillColor: const Color(0xFF18181B),
+              fillColor: context.palette.surface,
               contentPadding: const EdgeInsets.symmetric(vertical: 0),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(14),
@@ -651,9 +652,9 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                     label: const Text('️ Todos'),
                     selected: isSelected,
                     selectedColor: Colors.blueAccent,
-                    backgroundColor: const Color(0xFF18181B),
+                    backgroundColor: context.palette.surface,
                     labelStyle: TextStyle(
-                      color: isSelected ? Colors.white : Colors.grey,
+                      color: isSelected ? context.palette.text : context.palette.textMuted,
                       fontWeight: FontWeight.bold,
                       fontSize: 12,
                     ),
@@ -669,9 +670,9 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                   label: Text(cat.name),
                   selected: isSelected,
                   selectedColor: Colors.blueAccent,
-                  backgroundColor: const Color(0xFF18181B),
+                  backgroundColor: context.palette.surface,
                   labelStyle: TextStyle(
-                    color: isSelected ? Colors.white : Colors.grey,
+                    color: isSelected ? context.palette.text : context.palette.textMuted,
                     fontWeight: FontWeight.bold,
                     fontSize: 12,
                   ),
@@ -688,12 +689,12 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
+              Text(
                 'Catálogo de Repuestos & Taller (Huánuco)',
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
-                  color: Colors.white,
+                  color: context.palette.text,
                 ),
               ),
               Text(
@@ -713,9 +714,9 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Icon(Icons.car_repair, size: 54, color: Colors.grey),
+                          Icon(Icons.car_repair, size: 54, color: context.palette.textMuted),
                           const SizedBox(height: 12),
-                          const Text('No se encontraron repuestos', style: TextStyle(color: Colors.white70)),
+                          Text('No se encontraron repuestos', style: TextStyle(color: context.palette.textSecondary)),
                           const SizedBox(height: 6),
                           TextButton(
                             onPressed: () {
@@ -737,7 +738,7 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                         return Container(
                           margin: const EdgeInsets.only(bottom: 12),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF18181B),
+                            color: context.palette.surface,
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
                           ),
@@ -774,10 +775,10 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                                           prod.name,
                                           maxLines: 2,
                                           overflow: TextOverflow.ellipsis,
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 13,
                                             fontWeight: FontWeight.bold,
-                                            color: Colors.white,
+                                            color: context.palette.text,
                                           ),
                                         ),
                                         const SizedBox(height: 4),
@@ -785,9 +786,9 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                                           prod.description ?? 'Repuesto garantizado por Grupo Rino.',
                                           maxLines: 2,
                                           overflow: TextOverflow.ellipsis,
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 11,
-                                            color: Colors.grey,
+                                            color: context.palette.textMuted,
                                           ),
                                         ),
                                         const SizedBox(height: 8),
@@ -796,10 +797,10 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                                           children: [
                                             Text(
                                               'S/ ${prod.price.toStringAsFixed(2)}',
-                                              style: const TextStyle(
+                                              style: TextStyle(
                                                 fontSize: 15,
                                                 fontWeight: FontWeight.bold,
-                                                color: Color(0xFF34D399),
+                                                color: context.palette.success,
                                               ),
                                             ),
                                             ElevatedButton.icon(
@@ -807,9 +808,9 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                                                 cart.addItem(prod);
                                                 ScaffoldMessenger.of(context).showSnackBar(
                                                   SnackBar(
+                                                    persist: false,
                                                     content: Text('${prod.name} agregado'),
                                                     duration: const Duration(seconds: 1),
-                                                    backgroundColor: const Color(0xFF18181B),
                                                   ),
                                                 );
                                               },
@@ -859,23 +860,23 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
         // Orders Header & Filter
         Container(
           padding: const EdgeInsets.all(16),
-          color: const Color(0xFF18181B),
+          color: context.palette.surface,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Column(
+                  Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         'Historial de Pedidos',
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white),
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: context.palette.text),
                       ),
                       Text(
                         'Seguimiento de pedidos en tiempo real',
-                        style: TextStyle(fontSize: 11, color: Colors.grey),
+                        style: TextStyle(fontSize: 11, color: context.palette.textMuted),
                       ),
                     ],
                   ),
@@ -924,9 +925,9 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Icon(Icons.receipt_long_outlined, size: 54, color: Colors.grey),
+                          Icon(Icons.receipt_long_outlined, size: 54, color: context.palette.textMuted),
                           const SizedBox(height: 12),
-                          const Text('No hay pedidos en esta categoría', style: TextStyle(color: Colors.white70)),
+                          Text('No hay pedidos en esta categoría', style: TextStyle(color: context.palette.textSecondary)),
                           const SizedBox(height: 8),
                           ElevatedButton.icon(
                             onPressed: () => setState(() => _currentTabIndex = 0),
@@ -948,7 +949,7 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                           margin: const EdgeInsets.only(bottom: 14),
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF18181B),
+                            color: context.palette.surface,
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(color: statusColor.withValues(alpha: 0.3)),
                           ),
@@ -965,7 +966,7 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                                       const SizedBox(width: 6),
                                       Text(
                                         order.orderNumber,
-                                        style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 14),
+                                        style: TextStyle(fontWeight: FontWeight.bold, color: context.palette.text, fontSize: 14),
                                       ),
                                     ],
                                   ),
@@ -987,25 +988,25 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                               // Date & Address
                               Row(
                                 children: [
-                                  const Icon(Icons.calendar_today_outlined, size: 13, color: Colors.grey),
+                                  Icon(Icons.calendar_today_outlined, size: 13, color: context.palette.textMuted),
                                   const SizedBox(width: 4),
                                   Text(
-                                    order.createdAt.isEmpty ? 'Hoy' : order.createdAt,
-                                    style: const TextStyle(color: Colors.grey, fontSize: 11),
+                                    order.createdAtLabel,
+                                    style: TextStyle(color: context.palette.textMuted, fontSize: 11),
                                   ),
                                   const SizedBox(width: 12),
-                                  const Icon(Icons.location_on_outlined, size: 13, color: Colors.grey),
+                                  Icon(Icons.location_on_outlined, size: 13, color: context.palette.textMuted),
                                   const SizedBox(width: 4),
                                   Expanded(
                                     child: Text(
                                       order.deliveryAddress,
                                       overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(color: Colors.grey, fontSize: 11),
+                                      style: TextStyle(color: context.palette.textMuted, fontSize: 11),
                                     ),
                                   ),
                                 ],
                               ),
-                              const Divider(color: Colors.white12, height: 20),
+                              Divider(color: context.palette.border, height: 20),
 
                               // Items list preview
                               ...order.items.map((item) => Padding(
@@ -1018,12 +1019,12 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                                             '• ${item.quantity}x ${item.productName}',
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
-                                            style: const TextStyle(color: Colors.white70, fontSize: 12),
+                                            style: TextStyle(color: context.palette.textSecondary, fontSize: 12),
                                           ),
                                         ),
                                         Text(
                                           'S/ ${item.subtotal.toStringAsFixed(2)}',
-                                          style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600),
+                                          style: TextStyle(color: context.palette.text, fontSize: 12, fontWeight: FontWeight.w600),
                                         ),
                                       ],
                                     ),
@@ -1039,16 +1040,16 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                                     children: [
                                       Row(
                                         children: [
-                                          const Text('Pago: ', style: TextStyle(color: Colors.grey, fontSize: 11)),
+                                          Text('Pago: ', style: TextStyle(color: context.palette.textMuted, fontSize: 11)),
                                           Text(
-                                            order.paymentMethod.toUpperCase(),
+                                            order.paymentMethodLabel,
                                             style: const TextStyle(color: Colors.purpleAccent, fontSize: 11, fontWeight: FontWeight.bold),
                                           ),
                                         ],
                                       ),
                                       Text(
                                         'Total: S/ ${order.total.toStringAsFixed(2)}',
-                                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF34D399)),
+                                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: context.palette.success),
                                       ),
                                     ],
                                   ),
@@ -1108,15 +1109,15 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                 child: const Icon(Icons.remove_shopping_cart_outlined, size: 64, color: Colors.blueAccent),
               ),
               const SizedBox(height: 20),
-              const Text(
+              Text(
                 'Tu Carrito de Repuestos está Vacío',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white),
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: context.palette.text),
               ),
               const SizedBox(height: 8),
-              const Text(
+              Text(
                 'Explora aceites, baterías, bujías, frenos y herramientas para tu vehículo.',
                 textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.grey, fontSize: 13),
+                style: TextStyle(color: context.palette.textMuted, fontSize: 13),
               ),
               const SizedBox(height: 24),
               ElevatedButton.icon(
@@ -1148,7 +1149,7 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                 children: [
                   Text(
                     'Repuestos Seleccionados (${cart.itemCount})',
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: context.palette.text),
                   ),
                   TextButton(
                     onPressed: () => cart.clearCart(),
@@ -1163,7 +1164,7 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                     margin: const EdgeInsets.only(bottom: 10),
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF18181B),
+                      color: context.palette.surface,
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
                     ),
@@ -1193,17 +1194,17 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                                 item.product.name,
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13),
+                                style: TextStyle(color: context.palette.text, fontWeight: FontWeight.bold, fontSize: 13),
                               ),
                               const SizedBox(height: 4),
                               Text(
                                 'S/ ${item.product.price.toStringAsFixed(2)} c/u',
-                                style: const TextStyle(color: Colors.grey, fontSize: 11),
+                                style: TextStyle(color: context.palette.textMuted, fontSize: 11),
                               ),
                               const SizedBox(height: 4),
                               Text(
                                 'Subtotal: S/ ${item.subtotal.toStringAsFixed(2)}',
-                                style: const TextStyle(color: Color(0xFF34D399), fontWeight: FontWeight.bold, fontSize: 12),
+                                style: TextStyle(color: context.palette.success, fontWeight: FontWeight.bold, fontSize: 12),
                               ),
                             ],
                           ),
@@ -1212,12 +1213,12 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                         Row(
                           children: [
                             IconButton(
-                              icon: const Icon(Icons.remove_circle_outline, color: Colors.grey, size: 22),
+                              icon: Icon(Icons.remove_circle_outline, color: context.palette.textMuted, size: 22),
                               onPressed: () => cart.removeItem(item.product.id),
                             ),
                             Text(
                               '${item.quantity}',
-                              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14),
+                              style: TextStyle(color: context.palette.text, fontWeight: FontWeight.bold, fontSize: 14),
                             ),
                             IconButton(
                               icon: const Icon(Icons.add_circle_outline, color: Colors.blueAccent, size: 22),
@@ -1229,23 +1230,23 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                     ),
                   )),
 
-              const Divider(color: Colors.white12, height: 28),
+              Divider(color: context.palette.border, height: 28),
 
               // Delivery Form
-              const Text(
+              Text(
                 'Datos de Entrega en Huánuco',
-                style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white),
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: context.palette.text),
               ),
               const SizedBox(height: 10),
               TextField(
                 controller: _nameController,
-                style: const TextStyle(color: Colors.white, fontSize: 13),
+                style: TextStyle(color: context.palette.text, fontSize: 13),
                 decoration: InputDecoration(
                   labelText: 'Nombre Completo',
-                  labelStyle: const TextStyle(color: Colors.grey),
+                  labelStyle: TextStyle(color: context.palette.textMuted),
                   prefixIcon: const Icon(Icons.person_outline, color: Colors.blueAccent, size: 18),
                   filled: true,
-                  fillColor: const Color(0xFF18181B),
+                  fillColor: context.palette.surface,
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide.none),
                 ),
               ),
@@ -1253,39 +1254,39 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
               TextField(
                 controller: _phoneController,
                 keyboardType: TextInputType.phone,
-                style: const TextStyle(color: Colors.white, fontSize: 13),
+                style: TextStyle(color: context.palette.text, fontSize: 13),
                 decoration: InputDecoration(
                   labelText: 'Teléfono Celular',
-                  labelStyle: const TextStyle(color: Colors.grey),
+                  labelStyle: TextStyle(color: context.palette.textMuted),
                   prefixIcon: const Icon(Icons.phone_android_outlined, color: Colors.blueAccent, size: 18),
                   filled: true,
-                  fillColor: const Color(0xFF18181B),
+                  fillColor: context.palette.surface,
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide.none),
                 ),
               ),
               const SizedBox(height: 10),
               TextField(
                 controller: _addressController,
-                style: const TextStyle(color: Colors.white, fontSize: 13),
+                style: TextStyle(color: context.palette.text, fontSize: 13),
                 decoration: InputDecoration(
                   labelText: 'Dirección o Taller de Entrega',
-                  labelStyle: const TextStyle(color: Colors.grey),
+                  labelStyle: TextStyle(color: context.palette.textMuted),
                   prefixIcon: const Icon(Icons.place_outlined, color: Colors.blueAccent, size: 18),
                   filled: true,
-                  fillColor: const Color(0xFF18181B),
+                  fillColor: context.palette.surface,
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide.none),
                 ),
               ),
               const SizedBox(height: 10),
               TextField(
                 controller: _notesController,
-                style: const TextStyle(color: Colors.white, fontSize: 13),
+                style: TextStyle(color: context.palette.text, fontSize: 13),
                 decoration: InputDecoration(
                   labelText: 'Nota para el repartidor (Ej: Traer boleta, piso 2)',
-                  labelStyle: const TextStyle(color: Colors.grey),
+                  labelStyle: TextStyle(color: context.palette.textMuted),
                   prefixIcon: const Icon(Icons.note_alt_outlined, color: Colors.blueAccent, size: 18),
                   filled: true,
-                  fillColor: const Color(0xFF18181B),
+                  fillColor: context.palette.surface,
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide.none),
                 ),
               ),
@@ -1293,9 +1294,9 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
               const SizedBox(height: 18),
 
               // Payment Method Choice
-              const Text(
+              Text(
                 'Método de Pago Digital',
-                style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white),
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: context.palette.text),
               ),
               const SizedBox(height: 8),
               Row(
@@ -1329,8 +1330,8 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
         // Bottom Totals & Submit Action
         Container(
           padding: const EdgeInsets.all(20),
-          decoration: const BoxDecoration(
-            color: Color(0xFF18181B),
+          decoration: BoxDecoration(
+            color: context.palette.surface,
             borderRadius: BorderRadius.only(
               topLeft: Radius.circular(24),
               topRight: Radius.circular(24),
@@ -1343,24 +1344,24 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('Subtotal Repuestos:', style: TextStyle(color: Colors.grey)),
-                  Text('S/ ${cart.subtotal.toStringAsFixed(2)}', style: const TextStyle(color: Colors.white)),
+                  Text('Subtotal Repuestos:', style: TextStyle(color: context.palette.textMuted)),
+                  Text('S/ ${cart.subtotal.toStringAsFixed(2)}', style: TextStyle(color: context.palette.text)),
                 ],
               ),
               const SizedBox(height: 4),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('Envío Exprés Huánuco:', style: TextStyle(color: Colors.grey)),
-                  Text('S/ ${cart.deliveryFee.toStringAsFixed(2)}', style: const TextStyle(color: Colors.white)),
+                  Text('Envío Exprés Huánuco:', style: TextStyle(color: context.palette.textMuted)),
+                  Text('S/ ${cart.deliveryFee.toStringAsFixed(2)}', style: TextStyle(color: context.palette.text)),
                 ],
               ),
-              const Divider(color: Colors.white24, height: 16),
+              Divider(color: context.palette.border, height: 16),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('TOTAL A PAGAR:', style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: Colors.white)),
-                  Text('S/ ${cart.total.toStringAsFixed(2)}', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Color(0xFF34D399))),
+                  Text('TOTAL A PAGAR:', style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: context.palette.text)),
+                  Text('S/ ${cart.total.toStringAsFixed(2)}', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: context.palette.success)),
                 ],
               ),
               const SizedBox(height: 14),
@@ -1374,7 +1375,7 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                       : const Icon(Icons.check_circle_outline, color: Colors.white),
                   label: _isCheckingOut
                       ? const CircularProgressIndicator(color: Colors.white)
-                      : const Text('Confirmar & Solicitar Repuestos', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white)),
+                      : Text('Confirmar & Solicitar Repuestos', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white)),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.blueAccent,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -1402,8 +1403,8 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
         Container(
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [Color(0xFF18181B), Color(0xFF09090B)],
+            gradient: LinearGradient(
+              colors: [context.palette.surface, context.palette.background],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -1424,12 +1425,12 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                   children: [
                     Text(
                       user?.name ?? 'Maria Fernandez',
-                      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white),
+                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: context.palette.text),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       user?.email ?? 'cliente@gmail.com',
-                      style: const TextStyle(color: Colors.grey, fontSize: 12),
+                      style: TextStyle(color: context.palette.textMuted, fontSize: 12),
                     ),
                     const SizedBox(height: 8),
                     Container(
@@ -1452,16 +1453,16 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
         const SizedBox(height: 18),
 
         // Registered Vehicles Section
-        const Text(
+        Text(
           'Mis Vehículos Registrados (Para Repuestos)',
-          style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white),
+          style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: context.palette.text),
         ),
         const SizedBox(height: 10),
         ..._registeredVehicles.map((v) => Container(
               margin: const EdgeInsets.only(bottom: 10),
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: const Color(0xFF18181B),
+                color: context.palette.surface,
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
               ),
@@ -1486,11 +1487,11 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                       children: [
                         Text(
                           v['brand']!,
-                          style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 13),
+                          style: TextStyle(fontWeight: FontWeight.bold, color: context.palette.text, fontSize: 13),
                         ),
                         Text(
                           'Placa: ${v['plate']} • ${v['type']}',
-                          style: const TextStyle(color: Colors.grey, fontSize: 11),
+                          style: TextStyle(color: context.palette.textMuted, fontSize: 11),
                         ),
                         Text(
                           'Motor: ${v['engine']}',
@@ -1509,29 +1510,29 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: const Color(0xFF18181B),
+            color: context.palette.surface,
             borderRadius: BorderRadius.circular(16),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Información de Envío Predeterminada', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 13)),
+              Text('Información de Envío Predeterminada', style: TextStyle(fontWeight: FontWeight.bold, color: context.palette.text, fontSize: 13)),
               const SizedBox(height: 10),
-              const Row(
+              Row(
                 children: [
                   Icon(Icons.location_on, color: Colors.redAccent, size: 18),
                   SizedBox(width: 8),
                   Expanded(
-                    child: Text('Jr. General Prado 450, Huánuco, Perú', style: TextStyle(color: Colors.white70, fontSize: 12)),
+                    child: Text('Jr. General Prado 450, Huánuco, Perú', style: TextStyle(color: context.palette.textSecondary, fontSize: 12)),
                   ),
                 ],
               ),
               const SizedBox(height: 8),
-              const Row(
+              Row(
                 children: [
-                  Icon(Icons.phone, color: Colors.greenAccent, size: 18),
+                  Icon(Icons.phone, color: context.palette.success, size: 18),
                   SizedBox(width: 8),
-                  Text('+51 962 888 111 (Contacto WhatsApp)', style: TextStyle(color: Colors.white70, fontSize: 12)),
+                  Text('+51 962 888 111 (Contacto WhatsApp)', style: TextStyle(color: context.palette.textSecondary, fontSize: 12)),
                 ],
               ),
             ],
@@ -1544,7 +1545,7 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
         ListTile(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           tileColor: Theme.of(context).cardColor,
-          leading: const Icon(Icons.wifi, color: Colors.greenAccent),
+          leading: Icon(Icons.wifi, color: context.palette.success),
           title: Text(
             'Estado de la Conexión',
             style: TextStyle(
@@ -1552,8 +1553,8 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
               fontSize: 13,
             ),
           ),
-          subtitle: const Text('En línea • Sistema central sincronizado', style: TextStyle(color: Colors.grey, fontSize: 11)),
-          trailing: const Icon(Icons.chevron_right, color: Colors.grey),
+          subtitle: Text('En línea • Sistema central sincronizado', style: TextStyle(color: context.palette.textMuted, fontSize: 11)),
+          trailing: Icon(Icons.chevron_right, color: context.palette.textMuted),
           onTap: () {
             _showServerConfigDialog();
           },
@@ -1595,8 +1596,8 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
               trailing: Switch(
                 value: isDark,
                 activeThumbColor: Colors.white,
-                activeTrackColor: const Color(0xFF3F3F46),
-                inactiveThumbColor: const Color(0xFF09090B),
+                activeTrackColor: context.palette.border,
+                inactiveThumbColor: context.palette.background,
                 inactiveTrackColor: const Color(0xFFE2E8F0),
                 onChanged: (_) => theme.toggleTheme(),
               ),
@@ -1615,11 +1616,11 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
               showDialog(
                 context: context,
                 builder: (ctx) => AlertDialog(
-                  backgroundColor: const Color(0xFF18181B),
-                  title: const Text('¿Cerrar Sesión?', style: TextStyle(color: Colors.white)),
-                  content: const Text('Regresarás a la pantalla de inicio de sesión.', style: TextStyle(color: Colors.grey)),
+                  backgroundColor: context.palette.surface,
+                  title: Text('¿Cerrar Sesión?', style: TextStyle(color: context.palette.text)),
+                  content: Text('Regresarás a la pantalla de inicio de sesión.', style: TextStyle(color: context.palette.textMuted)),
                   actions: [
-                    TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancelar', style: TextStyle(color: Colors.grey))),
+                    TextButton(onPressed: () => Navigator.pop(ctx), child: Text('Cancelar', style: TextStyle(color: context.palette.textMuted))),
                     ElevatedButton(
                       onPressed: () async {
                         Navigator.pop(ctx);
@@ -1631,7 +1632,7 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                         );
                       },
                       style: ElevatedButton.styleFrom(backgroundColor: Colors.redAccent),
-                      child: const Text('Cerrar Sesión', style: TextStyle(color: Colors.white)),
+                      child: Text('Cerrar Sesión', style: TextStyle(color: Colors.white)),
                     ),
                   ],
                 ),
@@ -1669,27 +1670,27 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
                 child: const Icon(Icons.build_circle, size: 64, color: Colors.blueAccent),
               ),
               const SizedBox(height: 14),
-              const Text(
+              Text(
                 'GRUPO RINO E.I.R.L.',
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.white, letterSpacing: 1.2),
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: context.palette.text, letterSpacing: 1.2),
               ),
               const SizedBox(height: 4),
-              const Text(
+              Text(
                 'Repuestos Automotrices y Taller en Huánuco',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 13, color: Colors.grey),
+                style: TextStyle(fontSize: 13, color: context.palette.textMuted),
               ),
               const SizedBox(height: 8),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF18181B),
+                  color: context.palette.surface,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.white12),
+                  border: Border.all(color: context.palette.border),
                 ),
-                child: const Text(
+                child: Text(
                   'Versión Oficial 2.4.0',
-                  style: TextStyle(color: Colors.greenAccent, fontSize: 11, fontWeight: FontWeight.bold),
+                  style: TextStyle(color: context.palette.success, fontSize: 11, fontWeight: FontWeight.bold),
                 ),
               ),
             ],
@@ -1701,20 +1702,20 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: const Color(0xFF18181B),
+            color: context.palette.surface,
             borderRadius: BorderRadius.circular(16),
           ),
-          child: const Column(
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 'Propósito de la Plataforma',
-                style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white),
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: context.palette.text),
               ),
               SizedBox(height: 8),
               Text(
                 'Solución diseñada para facilitar la compra y el despacho de repuestos, lubricantes y accesorios para el parque automotor (automóviles y motocicletas) en la ciudad de Huánuco, con seguimiento en vivo de tu entrega.',
-                style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.5),
+                style: TextStyle(color: context.palette.textSecondary, fontSize: 12, height: 1.5),
               ),
             ],
           ),
@@ -1731,7 +1732,7 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
         ),
         _buildFeatureItem(
           icon: Icons.satellite_alt,
-          color: Colors.greenAccent,
+          color: context.palette.success,
           title: 'Rastreo Satelital en Tiempo Real',
           desc: 'Rastreo GPS de vehículos de entrega sobre calles reales mediante mapa interactivo.',
         ),
@@ -1754,13 +1755,13 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: const Color(0xFF18181B),
+            color: context.palette.surface,
             borderRadius: BorderRadius.circular(16),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Contacto & Asistencia Mecánica', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 14)),
+              Text('Contacto & Asistencia Mecánica', style: TextStyle(fontWeight: FontWeight.bold, color: context.palette.text, fontSize: 14)),
               const SizedBox(height: 10),
               _buildContactRow(Icons.place, 'Jr. General Prado, Huánuco, Perú'),
               _buildContactRow(Icons.phone, '+51 962 888 111'),
@@ -1778,7 +1779,7 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFF18181B),
+        color: context.palette.surface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
       ),
@@ -1797,9 +1798,9 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13)),
+                Text(title, style: TextStyle(color: context.palette.text, fontWeight: FontWeight.bold, fontSize: 13)),
                 const SizedBox(height: 2),
-                Text(desc, style: const TextStyle(color: Colors.grey, fontSize: 11)),
+                Text(desc, style: TextStyle(color: context.palette.textMuted, fontSize: 11)),
               ],
             ),
           ),
@@ -1815,7 +1816,7 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
         children: [
           Icon(icon, size: 16, color: Colors.blueAccent),
           const SizedBox(width: 10),
-          Text(text, style: const TextStyle(color: Colors.white70, fontSize: 12)),
+          Text(text, style: TextStyle(color: context.palette.textSecondary, fontSize: 12)),
         ],
       ),
     );
@@ -1828,26 +1829,26 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF18181B),
-        title: const Text('Configuración de Conexión', style: TextStyle(color: Colors.white, fontSize: 16)),
+        backgroundColor: context.palette.surface,
+        title: Text('Configuración de Conexión', style: TextStyle(color: context.palette.text, fontSize: 16)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextField(
               controller: ipCtrl,
-              style: const TextStyle(color: Colors.white),
-              decoration: const InputDecoration(labelText: 'Dirección del Servidor', labelStyle: TextStyle(color: Colors.grey)),
+              style: TextStyle(color: context.palette.text),
+              decoration: InputDecoration(labelText: 'Dirección del Servidor', labelStyle: TextStyle(color: context.palette.textMuted)),
             ),
             const SizedBox(height: 10),
             TextField(
               controller: portCtrl,
-              style: const TextStyle(color: Colors.white),
-              decoration: const InputDecoration(labelText: 'Puerto (Ej: 8000)', labelStyle: TextStyle(color: Colors.grey)),
+              style: TextStyle(color: context.palette.text),
+              decoration: InputDecoration(labelText: 'Puerto (Ej: 8000)', labelStyle: TextStyle(color: context.palette.textMuted)),
             ),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancelar', style: TextStyle(color: Colors.grey))),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text('Cancelar', style: TextStyle(color: context.palette.textMuted))),
           ElevatedButton(
             onPressed: () async {
               await ApiConfig.setServerIp(ipCtrl.text, port: portCtrl.text);
@@ -1857,7 +1858,7 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
               _loadCatalog();
             },
             style: ElevatedButton.styleFrom(backgroundColor: Colors.blueAccent),
-            child: const Text('Guardar', style: TextStyle(color: Colors.white)),
+            child: Text('Guardar', style: TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -1870,17 +1871,17 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF18181B),
+        backgroundColor: context.palette.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Text('¿Cerrar Sesión?', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-        content: const Text(
+        title: Text('¿Cerrar Sesión?', style: TextStyle(color: context.palette.text, fontWeight: FontWeight.bold)),
+        content: Text(
           '¿Estás seguro de que deseas salir de tu cuenta de cliente?',
-          style: TextStyle(color: Colors.white70, fontSize: 13),
+          style: TextStyle(color: context.palette.textSecondary, fontSize: 13),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancelar', style: TextStyle(color: Colors.grey)),
+            child: Text('Cancelar', style: TextStyle(color: context.palette.textMuted)),
           ),
           ElevatedButton.icon(
             onPressed: () async {
@@ -2025,8 +2026,8 @@ class _HomeCustomerScreenState extends State<HomeCustomerScreen> {
         ],
       ),
 
-      // Floating Action Button para abrir Gemini AI
-      floatingActionButton: FloatingActionButton.extended(
+      // Floating Action Button para abrir Gemini AI (oculto en el carrito para no tapar el total)
+      floatingActionButton: _currentTabIndex == 2 ? null : FloatingActionButton.extended(
         heroTag: 'home_gemini_agent',
         backgroundColor: const Color(0xFF2563EB),
         icon: const Icon(Icons.auto_awesome, color: Colors.white, size: 20),

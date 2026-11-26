@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../config/app_theme.dart';
 import 'package:provider/provider.dart';
 import '../providers/cart_provider.dart';
 import '../services/api_service.dart';
@@ -49,17 +50,17 @@ class _CartScreenState extends State<CartScreen> {
         context: context,
         barrierDismissible: false,
         builder: (_) => AlertDialog(
-          backgroundColor: const Color(0xFF18181B),
-          title: const Text('¡Pedido Confirmado!', style: TextStyle(color: Colors.white)),
+          backgroundColor: context.palette.surface,
+          title: Text('¡Pedido Confirmado!', style: TextStyle(color: context.palette.text)),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.check_circle_outline, color: Colors.greenAccent, size: 64),
+              Icon(Icons.check_circle_outline, color: context.palette.success, size: 64),
               const SizedBox(height: 12),
               Text(
                 'Tu orden #${newOrder.orderNumber} ha sido enviada al centro de despacho automotriz de Grupo Rino.',
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: Colors.grey),
+                style: TextStyle(color: context.palette.textMuted),
               ),
             ],
           ),
@@ -75,7 +76,7 @@ class _CartScreenState extends State<CartScreen> {
                 );
               },
               style: ElevatedButton.styleFrom(backgroundColor: Colors.blueAccent),
-              child: const Text('Rastrear Pedido en Mapa', style: TextStyle(color: Colors.white)),
+              child: Text('Rastrear Pedido en Mapa', style: TextStyle(color: Colors.white)),
             ),
           ],
         ),
@@ -93,16 +94,15 @@ class _CartScreenState extends State<CartScreen> {
     final cart = Provider.of<CartProvider>(context);
 
     return Scaffold(
-      backgroundColor: const Color(0xFF09090B),
+      backgroundColor: context.palette.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF18181B),
         title: const Text('Mi Carrito & Checkout'),
       ),
       body: cart.items.isEmpty
-          ? const Center(
+          ? Center(
               child: Text(
                 'Tu carrito está vacío',
-                style: TextStyle(color: Colors.grey, fontSize: 16),
+                style: TextStyle(color: context.palette.textMuted, fontSize: 16),
               ),
             )
           : Column(
@@ -112,16 +112,16 @@ class _CartScreenState extends State<CartScreen> {
                     padding: const EdgeInsets.all(16),
                     children: [
                       // Cart Item List
-                      const Text(
+                      Text(
                         'Resumen del Pedido',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: context.palette.text),
                       ),
                       const SizedBox(height: 8),
                       ...cart.cartItemList.map((item) => Container(
                             margin: const EdgeInsets.only(bottom: 8),
                             padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF18181B),
+                              color: context.palette.surface,
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Row(
@@ -132,11 +132,11 @@ class _CartScreenState extends State<CartScreen> {
                                   children: [
                                     Text(
                                       item.product.name,
-                                      style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                                      style: TextStyle(color: context.palette.text, fontWeight: FontWeight.bold),
                                     ),
                                     Text(
                                       '${item.quantity}x  S/ ${item.product.price.toStringAsFixed(2)}',
-                                      style: const TextStyle(color: Colors.grey, fontSize: 12),
+                                      style: TextStyle(color: context.palette.textMuted, fontSize: 12),
                                     ),
                                   ],
                                 ),
@@ -144,7 +144,7 @@ class _CartScreenState extends State<CartScreen> {
                                   children: [
                                     Text(
                                       'S/ ${item.subtotal.toStringAsFixed(2)}',
-                                      style: const TextStyle(color: Colors.greenAccent, fontWeight: FontWeight.bold),
+                                      style: TextStyle(color: context.palette.success, fontWeight: FontWeight.bold),
                                     ),
                                     IconButton(
                                       icon: const Icon(Icons.delete_outline, color: Colors.redAccent, size: 20),
@@ -156,46 +156,46 @@ class _CartScreenState extends State<CartScreen> {
                             ),
                           )),
 
-                      const Divider(color: Colors.grey, height: 32),
+                      Divider(color: context.palette.textMuted, height: 32),
 
                       // Delivery Info Form
-                      const Text(
+                      Text(
                         'Datos de Entrega en Huánuco',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: context.palette.text),
                       ),
                       const SizedBox(height: 12),
                       TextField(
                         controller: _nameController,
-                        style: const TextStyle(color: Colors.white),
+                        style: TextStyle(color: context.palette.text),
                         decoration: InputDecoration(
                           labelText: 'Nombre Completo',
-                          labelStyle: const TextStyle(color: Colors.grey),
+                          labelStyle: TextStyle(color: context.palette.textMuted),
                           filled: true,
-                          fillColor: const Color(0xFF18181B),
+                          fillColor: context.palette.surface,
                           border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
                         ),
                       ),
                       const SizedBox(height: 10),
                       TextField(
                         controller: _phoneController,
-                        style: const TextStyle(color: Colors.white),
+                        style: TextStyle(color: context.palette.text),
                         decoration: InputDecoration(
                           labelText: 'Teléfono de contacto',
-                          labelStyle: const TextStyle(color: Colors.grey),
+                          labelStyle: TextStyle(color: context.palette.textMuted),
                           filled: true,
-                          fillColor: const Color(0xFF18181B),
+                          fillColor: context.palette.surface,
                           border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
                         ),
                       ),
                       const SizedBox(height: 10),
                       TextField(
                         controller: _addressController,
-                        style: const TextStyle(color: Colors.white),
+                        style: TextStyle(color: context.palette.text),
                         decoration: InputDecoration(
                           labelText: 'Dirección de Entrega',
-                          labelStyle: const TextStyle(color: Colors.grey),
+                          labelStyle: TextStyle(color: context.palette.textMuted),
                           filled: true,
-                          fillColor: const Color(0xFF18181B),
+                          fillColor: context.palette.surface,
                           border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
                         ),
                       ),
@@ -203,9 +203,9 @@ class _CartScreenState extends State<CartScreen> {
                       const SizedBox(height: 20),
 
                       // Payment Method Selector
-                      const Text(
+                      Text(
                         'Método de Pago Digital',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: context.palette.text),
                       ),
                       const SizedBox(height: 8),
                       Row(
@@ -239,8 +239,8 @@ class _CartScreenState extends State<CartScreen> {
                 // Bottom Totals Bar
                 Container(
                   padding: const EdgeInsets.all(20),
-                  decoration: const BoxDecoration(
-                    color: Color(0xFF18181B),
+                  decoration: BoxDecoration(
+                    color: context.palette.surface,
                     borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(20),
                       topRight: Radius.circular(20),
@@ -251,23 +251,23 @@ class _CartScreenState extends State<CartScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text('Subtotal:', style: TextStyle(color: Colors.grey)),
-                          Text('S/ ${cart.subtotal.toStringAsFixed(2)}', style: const TextStyle(color: Colors.white)),
+                          Text('Subtotal:', style: TextStyle(color: context.palette.textMuted)),
+                          Text('S/ ${cart.subtotal.toStringAsFixed(2)}', style: TextStyle(color: context.palette.text)),
                         ],
                       ),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text('Costo Delivery:', style: TextStyle(color: Colors.grey)),
-                          Text('S/ ${cart.deliveryFee.toStringAsFixed(2)}', style: const TextStyle(color: Colors.white)),
+                          Text('Costo Delivery:', style: TextStyle(color: context.palette.textMuted)),
+                          Text('S/ ${cart.deliveryFee.toStringAsFixed(2)}', style: TextStyle(color: context.palette.text)),
                         ],
                       ),
-                      const Divider(color: Colors.grey),
+                      Divider(color: context.palette.textMuted),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text('TOTAL:', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
-                          Text('S/ ${cart.total.toStringAsFixed(2)}', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Color(0xFF34D399))),
+                          Text('TOTAL:', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: context.palette.text)),
+                          Text('S/ ${cart.total.toStringAsFixed(2)}', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: context.palette.success)),
                         ],
                       ),
                       const SizedBox(height: 12),
@@ -279,7 +279,7 @@ class _CartScreenState extends State<CartScreen> {
                           style: ElevatedButton.styleFrom(backgroundColor: Colors.blueAccent),
                           child: _isProcessing
                               ? const CircularProgressIndicator(color: Colors.white)
-                              : const Text('Confirmar & Pagar Pedido', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
+                              : Text('Confirmar & Pagar Pedido', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
                         ),
                       ),
                     ],

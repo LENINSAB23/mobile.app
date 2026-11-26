@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../config/app_theme.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
@@ -54,21 +55,21 @@ class _DriverRouteMapScreenState extends State<DriverRouteMapScreen> {
     final driverLatLng = LatLng(telemetry.currentLat, telemetry.currentLng);
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0F172A),
+      backgroundColor: context.palette.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF1E293B),
+        backgroundColor: context.palette.surface,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('Navegación a: ${widget.order.customerName}', style: const TextStyle(fontSize: 16)),
-            Text(widget.order.deliveryAddress, style: const TextStyle(fontSize: 11, color: Colors.grey)),
+            Text(widget.order.deliveryAddress, style: TextStyle(fontSize: 11, color: context.palette.textMuted)),
           ],
         ),
         actions: [
           IconButton(
             icon: Icon(
               telemetry.isTracking ? Icons.satellite_alt : Icons.satellite_outlined,
-              color: telemetry.isTracking ? Colors.greenAccent : Colors.grey,
+              color: telemetry.isTracking ? context.palette.success : context.palette.textMuted,
             ),
             tooltip: 'Rastreo GPS Satelital',
             onPressed: () {
@@ -159,14 +160,14 @@ class _DriverRouteMapScreenState extends State<DriverRouteMapScreen> {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF1E293B),
+                  color: context.palette.surface,
                   borderRadius: BorderRadius.circular(20),
                 ),
-                child: const Row(
+                child: Row(
                   children: [
                     SizedBox(width: 12, height: 12, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.blueAccent)),
                     SizedBox(width: 8),
-                    Text('Trazando ruta por vías de circulación...', style: TextStyle(color: Colors.white, fontSize: 12)),
+                    Text('Trazando ruta por vías de circulación...', style: TextStyle(color: context.palette.text, fontSize: 12)),
                   ],
                 ),
               ),
@@ -177,7 +178,7 @@ class _DriverRouteMapScreenState extends State<DriverRouteMapScreen> {
             right: 16,
             child: FloatingActionButton.small(
               heroTag: 'route_driver_recenter',
-              backgroundColor: const Color(0xFF1E293B),
+              backgroundColor: context.palette.surface,
               tooltip: 'Re-centrar en vehículo',
               onPressed: () {
                 _mapController.move(driverLatLng, 17.0);
@@ -194,7 +195,7 @@ class _DriverRouteMapScreenState extends State<DriverRouteMapScreen> {
             child: Container(
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
-                color: const Color(0xFF1E293B).withValues(alpha: 0.96),
+                color: context.palette.surface.withValues(alpha: 0.96),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
                 boxShadow: const [BoxShadow(color: Colors.black45, blurRadius: 15)],
@@ -210,11 +211,11 @@ class _DriverRouteMapScreenState extends State<DriverRouteMapScreen> {
                         children: [
                           Text(
                             'Orden #${widget.order.orderNumber}',
-                            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+                            style: TextStyle(color: context.palette.text, fontWeight: FontWeight.bold, fontSize: 16),
                           ),
                           Text(
                             'Contacto: ${widget.order.customerPhone}',
-                            style: const TextStyle(color: Colors.grey, fontSize: 12),
+                            style: TextStyle(color: context.palette.textMuted, fontSize: 12),
                           ),
                         ],
                       ),
@@ -251,9 +252,9 @@ class _DriverRouteMapScreenState extends State<DriverRouteMapScreen> {
                         }
                       },
                       icon: const Icon(Icons.check_circle, color: Colors.white),
-                      label: const Text(
+                      label: Text(
                         'Marcar como ENTREGADO',
-                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: Colors.white),
+                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: context.palette.text),
                       ),
                       style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
                     ),

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../config/app_theme.dart';
+import '../widgets/markdown_text.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
@@ -162,6 +164,7 @@ class _GeminiChatScreenState extends State<GeminiChatScreen> {
       if (!silently) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
+            persist: false,
             content: Text('Nueva conversación iniciada'),
             duration: Duration(seconds: 1),
             backgroundColor: Color(0xFF2563EB),
@@ -182,21 +185,20 @@ class _GeminiChatScreenState extends State<GeminiChatScreen> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF18181B),
-        title: const Text('Eliminar conversación', style: TextStyle(color: Colors.white, fontSize: 16)),
+        title: Text('Eliminar conversación', style: TextStyle(color: context.palette.text, fontSize: 16)),
         content: Text(
           '¿Estás seguro de eliminar "${conv.title}"?',
-          style: const TextStyle(color: Colors.white70, fontSize: 13),
+          style: TextStyle(color: context.palette.textSecondary, fontSize: 13),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancelar', style: TextStyle(color: Colors.grey)),
+            child: Text('Cancelar', style: TextStyle(color: context.palette.textMuted)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: Colors.redAccent),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Eliminar', style: TextStyle(color: Colors.white)),
+            child: Text('Eliminar', style: TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -310,11 +312,12 @@ class _GeminiChatScreenState extends State<GeminiChatScreen> {
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
+          persist: false,
           content: Text('Error: $err'),
           backgroundColor: Colors.redAccent,
           action: SnackBarAction(
             label: 'Reintentar',
-            textColor: Colors.white,
+            textColor: context.palette.text,
             onPressed: () => _handleSendMessage(text),
           ),
         ),
@@ -346,13 +349,13 @@ class _GeminiChatScreenState extends State<GeminiChatScreen> {
 
     return Scaffold(
       key: _scaffoldKey,
-      backgroundColor: const Color(0xFF09090B),
+      backgroundColor: context.palette.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF18181B),
+        backgroundColor: context.palette.surface,
         elevation: 1,
         titleSpacing: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          icon: Icon(Icons.arrow_back, color: context.palette.text),
           onPressed: () => Navigator.pop(context),
         ),
         title: Row(
@@ -362,22 +365,25 @@ class _GeminiChatScreenState extends State<GeminiChatScreen> {
               height: 32,
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
-                color: const Color(0xFF18181B),
+                color: context.palette.surface,
                 borderRadius: BorderRadius.circular(6),
-                border: Border.all(color: const Color(0xFF27272A)),
+                border: Border.all(color: context.palette.border),
               ),
-              child: Image.asset('assets/images/logo_white.png', fit: BoxFit.contain),
+              child: Image.asset(
+                Theme.of(context).brightness == Brightness.dark ? 'assets/images/logo_white.png' : 'assets/images/logo.png',
+                fit: BoxFit.contain,
+              ),
             ),
             const SizedBox(width: 10),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Row(
+                  Row(
                     children: [
                       Text(
                         'Rino AI',
-                        style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white),
+                        style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: context.palette.text),
                       ),
                       SizedBox(width: 6),
                       Text(
@@ -390,7 +396,7 @@ class _GeminiChatScreenState extends State<GeminiChatScreen> {
                     currentTitle,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 11, color: Colors.grey),
+                    style: TextStyle(fontSize: 11, color: context.palette.textMuted),
                   ),
                 ],
               ),
@@ -405,7 +411,7 @@ class _GeminiChatScreenState extends State<GeminiChatScreen> {
           ),
           IconButton(
             tooltip: 'Historial de Conversaciones',
-            icon: const Icon(Icons.history_rounded, color: Colors.white70),
+            icon: Icon(Icons.history_rounded, color: context.palette.textSecondary),
             onPressed: () {
               _scaffoldKey.currentState?.openEndDrawer();
             },
@@ -467,7 +473,7 @@ class _GeminiChatScreenState extends State<GeminiChatScreen> {
           Container(
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
-              color: const Color(0xFF18181B),
+              color: context.palette.surface,
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
@@ -480,22 +486,22 @@ class _GeminiChatScreenState extends State<GeminiChatScreen> {
             child: const Icon(Icons.auto_awesome, size: 48, color: Color(0xFF60A5FA)),
           ),
           const SizedBox(height: 16),
-          const Text(
+          Text(
             '¡Hola! Soy Rino AI con Gemini',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white),
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: context.palette.text),
           ),
           const SizedBox(height: 8),
-          const Text(
+          Text(
             'Tu asistente técnico de Grupo Rino E.I.R.L. en Huánuco.\nPuedo ayudarte con repuestos, compatibilidad técnica, pedidos y entregas.',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 13, color: Colors.grey, height: 1.4),
+            style: TextStyle(fontSize: 13, color: context.palette.textMuted, height: 1.4),
           ),
           const SizedBox(height: 24),
-          const Align(
+          Align(
             alignment: Alignment.centerLeft,
             child: Text(
               'Consultas sugeridas:',
-              style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.white70),
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: context.palette.textSecondary),
             ),
           ),
           const SizedBox(height: 12),
@@ -512,16 +518,16 @@ class _GeminiChatScreenState extends State<GeminiChatScreen> {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF18181B),
+                    color: context.palette.surface,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFF334155)),
+                    border: Border.all(color: context.palette.border),
                   ),
                   child: Row(
                     children: [
                       Expanded(
                         child: Text(
                           prompt,
-                          style: const TextStyle(color: Colors.white, fontSize: 13),
+                          style: TextStyle(color: context.palette.text, fontSize: 13),
                         ),
                       ),
                       const Icon(Icons.arrow_forward_ios, size: 12, color: Color(0xFF60A5FA)),
@@ -578,7 +584,7 @@ class _GeminiChatScreenState extends State<GeminiChatScreen> {
               ),
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
               decoration: BoxDecoration(
-                color: isUser ? const Color(0xFF2563EB) : const Color(0xFF18181B),
+                color: isUser ? const Color(0xFF2563EB) : context.palette.surface,
                 borderRadius: BorderRadius.only(
                   topLeft: const Radius.circular(16),
                   topRight: const Radius.circular(16),
@@ -587,7 +593,7 @@ class _GeminiChatScreenState extends State<GeminiChatScreen> {
                 ),
                 border: isUser
                     ? null
-                    : Border.all(color: const Color(0xFF334155), width: 1),
+                    : Border.all(color: context.palette.border, width: 1),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withAlpha(40),
@@ -600,14 +606,16 @@ class _GeminiChatScreenState extends State<GeminiChatScreen> {
                 crossAxisAlignment:
                     isUser ? CrossAxisAlignment.end : CrossAxisAlignment.start,
                 children: [
-                  SelectableText(
-                    msg.content,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                      height: 1.4,
+                  if (isUser)
+                    SelectableText(
+                      msg.content,
+                      style: const TextStyle(color: Colors.white, fontSize: 14, height: 1.4),
+                    )
+                  else
+                    MarkdownText(
+                      msg.content,
+                      style: TextStyle(color: context.palette.text, fontSize: 14, height: 1.4),
                     ),
-                  ),
                   const SizedBox(height: 5),
                   Row(
                     mainAxisSize: MainAxisSize.min,
@@ -615,7 +623,7 @@ class _GeminiChatScreenState extends State<GeminiChatScreen> {
                       Text(
                         timeStr,
                         style: TextStyle(
-                          color: isUser ? Colors.white70 : Colors.grey,
+                          color: isUser ? context.palette.textSecondary : context.palette.textMuted,
                           fontSize: 10,
                         ),
                       ),
@@ -626,12 +634,13 @@ class _GeminiChatScreenState extends State<GeminiChatScreen> {
                             Clipboard.setData(ClipboardData(text: msg.content));
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
+                                persist: false,
                                 content: Text('Copiado al portapapeles'),
                                 duration: Duration(seconds: 1),
                               ),
                             );
                           },
-                          child: const Icon(Icons.copy, size: 12, color: Colors.grey),
+                          child: Icon(Icons.copy, size: 12, color: context.palette.textMuted),
                         ),
                       ],
                     ],
@@ -648,7 +657,7 @@ class _GeminiChatScreenState extends State<GeminiChatScreen> {
                 color: Color(0xFF3B82F6),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.person, size: 14, color: Colors.white),
+              child: Icon(Icons.person, size: 14, color: context.palette.text),
             ),
           ],
         ],
@@ -675,11 +684,11 @@ class _GeminiChatScreenState extends State<GeminiChatScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
-              color: const Color(0xFF18181B),
+              color: context.palette.surface,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFF334155)),
+              border: Border.all(color: context.palette.border),
             ),
-            child: const Row(
+            child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 SizedBox(
@@ -690,7 +699,7 @@ class _GeminiChatScreenState extends State<GeminiChatScreen> {
                 SizedBox(width: 8),
                 Text(
                   'Gemini está pensando...',
-                  style: TextStyle(color: Colors.white70, fontSize: 12, fontStyle: FontStyle.italic),
+                  style: TextStyle(color: context.palette.textSecondary, fontSize: 12, fontStyle: FontStyle.italic),
                 ),
               ],
             ),
@@ -703,9 +712,9 @@ class _GeminiChatScreenState extends State<GeminiChatScreen> {
   Widget _buildInputBar() {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-      decoration: const BoxDecoration(
-        color: Color(0xFF18181B),
-        border: Border(top: BorderSide(color: Color(0xFF334155), width: 1)),
+      decoration: BoxDecoration(
+        color: context.palette.surface,
+        border: Border(top: BorderSide(color: context.palette.border, width: 1)),
       ),
       child: Row(
         children: [
@@ -713,19 +722,19 @@ class _GeminiChatScreenState extends State<GeminiChatScreen> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 14),
               decoration: BoxDecoration(
-                color: const Color(0xFF09090B),
+                color: context.palette.background,
                 borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: const Color(0xFF334155)),
+                border: Border.all(color: context.palette.border),
               ),
               child: TextField(
                 controller: _textController,
-                style: const TextStyle(color: Colors.white, fontSize: 14),
+                style: TextStyle(color: context.palette.text, fontSize: 14),
                 maxLines: 4,
                 minLines: 1,
                 textCapitalization: TextCapitalization.sentences,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   hintText: 'Pregúntale a Gemini sobre repuestos...',
-                  hintStyle: TextStyle(color: Colors.grey, fontSize: 13),
+                  hintStyle: TextStyle(color: context.palette.textMuted, fontSize: 13),
                   border: InputBorder.none,
                 ),
                 onSubmitted: (_) => _handleSendMessage(),
@@ -734,7 +743,7 @@ class _GeminiChatScreenState extends State<GeminiChatScreen> {
           ),
           const SizedBox(width: 8),
           Material(
-            color: _isSending ? const Color(0xFF334155) : const Color(0xFF2563EB),
+            color: _isSending ? context.palette.border : const Color(0xFF2563EB),
             shape: const CircleBorder(),
             child: InkWell(
               customBorder: const CircleBorder(),
@@ -752,24 +761,24 @@ class _GeminiChatScreenState extends State<GeminiChatScreen> {
 
   Widget _buildConversationsDrawer() {
     return Drawer(
-      backgroundColor: const Color(0xFF09090B),
+      backgroundColor: context.palette.background,
       child: SafeArea(
         child: Column(
           children: [
             Container(
               padding: const EdgeInsets.all(16),
-              decoration: const BoxDecoration(
-                color: Color(0xFF18181B),
-                border: Border(bottom: BorderSide(color: Color(0xFF334155))),
+              decoration: BoxDecoration(
+                color: context.palette.surface,
+                border: Border(bottom: BorderSide(color: context.palette.border)),
               ),
               child: Row(
                 children: [
                   const Icon(Icons.chat_bubble_outline, color: Color(0xFF60A5FA)),
                   const SizedBox(width: 10),
-                  const Expanded(
+                  Expanded(
                     child: Text(
                       'Historial de Chats',
-                      style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+                      style: TextStyle(color: context.palette.text, fontSize: 16, fontWeight: FontWeight.bold),
                     ),
                   ),
                   ElevatedButton.icon(
@@ -791,17 +800,17 @@ class _GeminiChatScreenState extends State<GeminiChatScreen> {
               child: _isLoadingConversations
                   ? const Center(child: CircularProgressIndicator(color: Color(0xFF2563EB)))
                   : _conversations.isEmpty
-                      ? const Center(
+                      ? Center(
                           child: Text(
                             'No hay conversaciones aún.\n¡Inicia una nueva!',
                             textAlign: TextAlign.center,
-                            style: TextStyle(color: Colors.grey, fontSize: 13),
+                            style: TextStyle(color: context.palette.textMuted, fontSize: 13),
                           ),
                         )
                       : ListView.separated(
                           padding: const EdgeInsets.all(10),
                           itemCount: _conversations.length,
-                          separatorBuilder: (context, index) => const Divider(color: Color(0xFF18181B), height: 1),
+                          separatorBuilder: (context, index) => Divider(color: context.palette.surface, height: 1),
                           itemBuilder: (ctx, idx) {
                             final conv = _conversations[idx];
                             final isSelected = conv.id == _currentConversation?.id;
@@ -811,11 +820,11 @@ class _GeminiChatScreenState extends State<GeminiChatScreen> {
 
                             return ListTile(
                               selected: isSelected,
-                              selectedTileColor: const Color(0xFF18181B),
+                              selectedTileColor: context.palette.surface,
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                               leading: Icon(
                                 Icons.chat,
-                                color: isSelected ? const Color(0xFF60A5FA) : Colors.grey,
+                                color: isSelected ? const Color(0xFF60A5FA) : context.palette.textMuted,
                                 size: 18,
                               ),
                               title: Text(
@@ -823,17 +832,17 @@ class _GeminiChatScreenState extends State<GeminiChatScreen> {
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  color: isSelected ? Colors.white : Colors.white70,
+                                  color: isSelected ? context.palette.text : context.palette.textSecondary,
                                   fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                                   fontSize: 13,
                                 ),
                               ),
                               subtitle: Text(
                                 '${conv.messagesCount} msgs • $dateText',
-                                style: const TextStyle(color: Colors.grey, fontSize: 11),
+                                style: TextStyle(color: context.palette.textMuted, fontSize: 11),
                               ),
                               trailing: IconButton(
-                                icon: const Icon(Icons.delete_outline, color: Colors.grey, size: 18),
+                                icon: Icon(Icons.delete_outline, color: context.palette.textMuted, size: 18),
                                 onPressed: () => _deleteConversation(conv),
                               ),
                               onTap: () {
